@@ -9,8 +9,8 @@ Classes:
 '''
 from ollama import chat
 
-from src.repository.user_repository import UserRepository
 from src.repository.chat_repository import ChatRepository
+from src.Manager.model_manager import ModelManager
 from src.Model.Entities.Message import Message
 from src.Model.Entities.CurrentUser import CurrentUser
 
@@ -31,6 +31,11 @@ class ChatbotService:
         catch_history():
             Retrieves the current user's message history.
     '''
+    def __init__(self, chat_repository: ChatRepository, current_user: CurrentUser, model_manager: ModelManager):
+        self.chat_repository = chat_repository
+        self.current_user = current_user
+        self.model_manager = model_manager
+
     def generate_response(self, user_message: str):
         '''
         Generates the model's response.
@@ -58,8 +63,7 @@ class ChatbotService:
         Returns:
             str: The name of the model currently selected for text generation.
         '''
-        user = CurrentUser()
-        text_model = user.get_current_user()['text_model']
+        text_model = self.current_user.get_current_user()['text_model']
         return text_model
 
     def save_message (self, user_message: str, assistant_message: str):
@@ -73,14 +77,11 @@ class ChatbotService:
         Returns:
             None
         '''
-        user = CurrentUser()
-        chatbot_repository = ChatRepository()
-
-        cod_profile = user.get_current_user()['cod_profile']
+        cod_profile = self.current_user.get_current_user()['cod_profile']
         message_user = Message('user', user_message)
         message_assistant = Message('assistant', assistant_message)
-        chatbot_repository.insert_message(message_user, cod_profile)
-        chatbot_repository.insert_message(message_assistant, cod_profile)
+        self.chat_repository.insert_message(message_user, cod_profile)
+        self.chat_repository.insert_message(message_assistant, cod_profile)
 
     def catch_history(self):
         '''
@@ -89,8 +90,10 @@ class ChatbotService:
         Returns:
             list[dict]: List of dictionaries, each containing the role and content of a message
         '''
-        user = CurrentUser()
-        user_repository = UserRepository()
-        cod_profile = user.get_current_user()['cod_profile']
-        message_history = user_repository.message_history(cod_profile)
+        cod_profile = self.current_user.get_current_user()['cod_profile']
+        message_history = self.chat_repository.message_history(cod_profile)
         return message_history
+
+    def get_installed_models(self):
+        models = self.model_manager.get_installed_models()
+        return models

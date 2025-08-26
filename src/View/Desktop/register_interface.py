@@ -1,14 +1,19 @@
-import customtkinter as CTk
 
-from src.controller.user_controller import UserController
-from src.view.desktop.ViewUtils.InformationMessage import InformationMessage
-from src.view.desktop.chatbot_interface import ChatBotMainInterface
+from src.controller.UserController import UserController
+from src.controller.ChatbotController import ChatbotController
+from src.View.Desktop.ViewUtils.InformationMessage import InformationMessage
+from src.View.Desktop.ChatBotMainInterface import ChatBotMainInterface
+
+import customtkinter as CTk
 
 WIDTH_ENTRY = 190
 WIDTH_BUTTOM = 100
 FG_COLOR = 'White'
 BORDER_COLOR = 'White'
 TEXT_COLOR = 'Black'
+chatbot = ChatbotController()
+IA_MODELS = chatbot.get_ia_models()
+
 
 class FrameDataSignup(CTk.CTkFrame):
     def __init__(self, master, **kwargs):
@@ -34,8 +39,7 @@ class FrameButton(CTk.CTkFrame):
     def __init__(self, master, signup_frame, **kwargs):
         super().__init__(master, **kwargs)
         self.signup_frame = signup_frame
-        self.btn_signin = CTk.CTkButton(self, text='Já tenho uma conta', command = lambda: self.open_AuthenticationInterface(signup_frame), 
-                                        text_color = TEXT_COLOR, font=('Arial', 12, 'underline'), fg_color = 'White', width=WIDTH_BUTTOM)
+        self.btn_signin = CTk.CTkButton(self, text='Já tenho uma conta', command = lambda: self.open_AuthenticationInterface(signup_frame), text_color = TEXT_COLOR, font=('Arial', 12, 'underline'), fg_color = 'White', width=WIDTH_BUTTOM)
         self.btn_signin.grid(row=0, column=0, padx=(0, 10))
 
         self.btn_signup = CTk.CTkButton(self, text='Cadastrar', command = lambda: self.signup_frame.button_signup(), text_color = TEXT_COLOR, fg_color = 'Light Gray', width=WIDTH_BUTTOM)
@@ -43,7 +47,7 @@ class FrameButton(CTk.CTkFrame):
 
 
     def open_AuthenticationInterface(self, signup_frame):
-        from src.view.desktop.authentication_interface import AuthenticationInterface
+        from View.Desktop.AuthenticationInterface import AuthenticationInterface
         signup_frame.withdraw()
         register_window = AuthenticationInterface()
         register_window.mainloop()
@@ -69,18 +73,23 @@ class RegisterInterface(CTk.CTk):
         self.frm_button.pack(padx=5, pady=10, side='bottom')
 
 
-    def button_signup(self):
-        user = UserController()
+    def button_signup(self):  
         username = self.frm_signup.ent_username.get()
         password = self.frm_signup.ent_password.get()
         conf_password = self.frm_signup.ent_conf_password.get()
-        message, cod_profile = user.signup(username, password, conf_password)
+        message, cod_profile = UserController.signup(username, password, conf_password)
         if message['status']:
             title = 'Cadastro realizado com sucesso!'
             warning = f'Seu código de identificação: {cod_profile}, anote!'
-            main_interface = ChatBotMainInterface()
-            main_interface.mainloop()
+            MainInterface = ChatBotMainInterface()
+            MainInterface.mainloop()
         else:
             title = 'Ocorreu um erro!'
             warning = f'Erro: {message['message']}'
         InformationMessage(self, title, warning)
+        
+
+
+if __name__ == '__main__':
+    window = RegisterInterface()
+    window.mainloop()

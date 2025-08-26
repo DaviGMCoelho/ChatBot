@@ -25,7 +25,7 @@ class UserValidation(BaseValidation):
         cod_profile_validation(cod_profile):
             Checks if the profile code already exists.
     '''
-    def __init__(self):
+    def __init__(self, user_repository: UserRepository, utilities: Utilities):
         '''
         Initializes the UserValidation class.
 
@@ -35,6 +35,8 @@ class UserValidation(BaseValidation):
         super().__init__()
         self.length = 3
         self.length_password = 8
+        self.user_repository = user_repository
+        self.utilities = utilities
 
     def username_validation(self, username: str):
         '''

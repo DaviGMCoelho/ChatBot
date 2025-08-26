@@ -7,7 +7,6 @@ Classes:
     ChatbotController: Handles interactions between the user and the chatbot service.
 '''
 from src.service.chatbot_service import ChatbotService
-from src.Manager.model_manager import ModelManager
 
 class ChatbotController:
     '''
@@ -26,6 +25,9 @@ class ChatbotController:
         get_main_models():
             Retrieves the currently selected main models.
     '''
+    def __init__(self, chatbot_service: ChatbotService):
+        self.chatbot_service = chatbot_service
+
     def send_response(self, user_message: str):
         '''
         Generates the assistant's response to the user's message.
@@ -36,9 +38,8 @@ class ChatbotController:
         Returns:
             str: The assistant's generated response.
         '''
-        chatbot = ChatbotService()
-        response = chatbot.generate_response(user_message)
-        chatbot.save_message(user_message, response)
+        response = self.chatbot_service.generate_response(user_message)
+        self.chatbot_service.save_message(user_message, response)
         return response
 
     def get_message_history(self):
@@ -50,8 +51,7 @@ class ChatbotController:
                 - role (str): 'user' or 'assistant'.
                 - content (str): The message content.
         '''
-        chatbot = ChatbotService()
-        messages = chatbot.catch_history()
+        messages =  self.chatbot_service.catch_history()
         return messages
 
     def get_ia_models(self):
@@ -63,8 +63,7 @@ class ChatbotController:
                 - status (bool): Whether the request was successful.
                 - models (list[str]): A list of installed model names.
         '''
-        model_manager = ModelManager()
-        models = model_manager.get_installed_models()
+        models = self.chatbot_service.get_installed_models()
         return models
 
     def get_main_models(self):
@@ -75,9 +74,5 @@ class ChatbotController:
             dict: A dictionary containing
                 - text_model (str): The name of the selected text model.
         '''
-        chatbot = ChatbotService()
-        text_model = chatbot.get_models()
-        models = {
-            'text_model': text_model
-        }
-        return models
+        text_model =  self.chatbot_service.get_models()
+        return {'text_model': text_model}

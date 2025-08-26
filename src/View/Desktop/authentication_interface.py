@@ -1,4 +1,6 @@
 from src.controller.user_controller import UserController
+from src.controller.chatbot_controller import ChatbotController
+from src.view.desktop.register_interface import RegisterInterface
 from src.view.desktop.ViewUtils.InformationMessage import InformationMessage
 from src.view.desktop.chatbot_interface import ChatBotMainInterface
 
@@ -36,18 +38,21 @@ class FrameButton(CTk.CTkFrame):
         self.btn_signup.grid(row=0, column=1, padx=(10, 0))
 
     def open_RegisterInterface(self, signin_frame):
-        from src.view.desktop.register_interface import RegisterInterface
         signin_frame.withdraw()
-        register_window = RegisterInterface()
+        register_window = self.register_interface(self)
         register_window.mainloop()
 
-class AuthenticationInterface(CTk.CTk):
-    def __init__(self):
+class AuthenticationInterface(CTk.CTkFrame):
+    def __init__(self, register_interface: RegisterInterface, user_controller: UserController, chatbot_controller: ChatbotController):
         super().__init__() # Pega o construtor da classe Pai
         self.geometry("350x320")
         self.title("Login de Usuário")
         self.configure(fg_color=FG_COLOR)
         self.resizable(False, False)
+
+        self.user_controller = user_controller
+        self.chatbot_controller = chatbot_controller
+        self.register_interface = register_interface
 
         self.lbl_main_title = CTk.CTkLabel(self, text = 'Seja bem vindo!', text_color = TEXT_COLOR, font=('Arial', 18, 'bold'))
         self.lbl_main_title.pack(padx=20, pady=(20, 0))
@@ -62,10 +67,9 @@ class AuthenticationInterface(CTk.CTk):
 
     
     def button_signin(self):
-        user = UserController()
         cod_profile = self.frm_signin.ent_cod_profile.get()
         password = self.frm_signin.ent_password.get()
-        message = user.signin(cod_profile, password)
+        message = self.user_controller.signin(cod_profile, password)
         InformationMessage(self, 'Sucesso', message['message'])
         main_interface = ChatBotMainInterface()
         main_interface.mainloop()
