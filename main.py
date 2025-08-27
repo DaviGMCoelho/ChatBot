@@ -10,7 +10,7 @@ Methods:
 import os
 
 from data.database.database import Database
-from src.view.desktop.authentication_interface import AuthenticationInterface
+from src.view.main_window import MainWindow
 
 class Main():
     '''
@@ -28,7 +28,7 @@ class Main():
             db = Database()
             db.init_database()
 
-        window = AuthenticationInterface()
+        window = MainWindow()
         window.mainloop()
 
 main = Main()

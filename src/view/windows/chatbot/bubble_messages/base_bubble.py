@@ -16,19 +16,3 @@ class BaseBubble(CTk.CTkFrame): # text_color, anchor
         largura_disponivel = max(200, min(largura_disponivel, 800))
         self.content.configure(wraplength=largura_disponivel)
         self.update_idletasks()
-
-
-class UserBubble(BaseBubble):
-    def __init__(self, master, content, **kwargs):
-        super().__init__(master, content, **kwargs)
-        self.configure(fg_color='green')
-        self.content.configure(anchor='e')
-
-
-class BotBubble(BaseBubble):
-    def __init__(self, master, content, **kwargs):
-        super().__init__(master, content, **kwargs)
-        self.configure(fg_color='light gray')
-        self.content.configure(anchor='w')
-    
-
