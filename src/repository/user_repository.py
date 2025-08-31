@@ -1,9 +1,5 @@
 from src.repository.base_repository import BaseRepository
-
 class UserRepository (BaseRepository):
-    def __init__(self):
-        super().__init__()
-
     def verify_cod_profile(self, cod_profile: str):
         sql_query = self._load_query(r'data\database\queries\user\verify\verify_cod_profile.sql')
         data = (cod_profile,)

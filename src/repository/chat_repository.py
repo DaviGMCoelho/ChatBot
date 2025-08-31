@@ -1,9 +1,5 @@
 from src.repository.base_repository import BaseRepository
-
 class ChatRepository (BaseRepository):
-    def __init__(self):
-        super().__init__()
-
     def insert_message(self, message, cod_profile):
         sql_message = self._load_query(r'data\database\queries\chatbot\insert\insert_message.sql')
         sql_profile = self._load_query(r'data\database\queries\user\select\select_profile_id.sql')

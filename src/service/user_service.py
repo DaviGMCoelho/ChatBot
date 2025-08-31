@@ -26,6 +26,12 @@ class UserService:
         user_auth(cod_profile, password): Authenticates a user.
         save_text_model(text_model): Saves the selected text model for the current user.
     '''
+    def __init__(self, user_validation: UserValidation, user_repository: UserRepository, utilities: Utilities, current_user: CurrentUser ):
+        self.user_validation = user_validation
+        self.user_repository = user_repository
+        self.utilities = utilities
+        self.current_user = current_user
+
     def _set_current_user(self, cod_profile: str):
         '''
         Retrieves user data from the database using the provided profile code, 
@@ -37,12 +43,9 @@ class UserService:
         Returns:
             None
         '''
-        current = CurrentUser()
-        user_repository = UserRepository()
-
-        data = user_repository.get_user_data(cod_profile)
-        current.cod_profile = cod_profile
-        current.text_model = data['text_model']
+        data = self.user_repository.get_user_data(cod_profile)
+        self.current_user.cod_profile = cod_profile
+        self.current_user.text_model = data['text_model']
 
     def get_profile_data(self):
         '''
@@ -51,8 +54,7 @@ class UserService:
         Returns:
             dict: A dictionary containing the user's information.
         '''
-        current = CurrentUser()
-        data = current.get_current_user()
+        data = self.current_user.get_current_user()
         return data
 
     def create_new_user(self, username: str, password: str, conf_password: str):
@@ -70,29 +72,25 @@ class UserService:
                 dict: A status message indicating the result of the operation.
                 str: The generated profile code.
         '''
-        validation = UserValidation()
-        utils = Utilities()
-        user_repository = UserRepository()
-
         cod_profile = ''
-        validate_username =  validation.username_validation(username)
+        validate_username =  self.user_validation.username_validation(username)
         if not validate_username['status']:
             return validate_username, cod_profile
 
-        validate_password =  validation.password_validation(password, conf_password)
+        validate_password =  self.user_validation.password_validation(password, conf_password)
         if not validate_password['status']:
             return validate_password, cod_profile
 
         while True:
             cod_profile = User.generate_cod_profile(username)
-            validate_cod_profile = validation.cod_profile_validation(cod_profile)
+            validate_cod_profile = self.user_validation.cod_profile_validation(cod_profile)
             if not validate_cod_profile['status']:
                 break
 
         user = User(username, password, cod_profile)
-        user_repository.insert_profile(user)
+        self.user_repository.insert_profile(user)
         self._set_current_user(cod_profile)
-        status_message = utils.generate_message(True, 'Cadastro realizado')
+        status_message = self.utilities.generate_message(True, 'Cadastro realizado')
         return status_message, cod_profile
 
     def user_auth(self, cod_profile: str, password: str):
@@ -106,15 +104,12 @@ class UserService:
         Returns:
             dict: A status message indicating whether the authentication was successful.
         '''
-        utils = Utilities()
-        user_repository = UserRepository()
-
-        auth = user_repository.authentication_user(cod_profile, password)
+        auth = self.user_repository.authentication_user(cod_profile, password)
         if auth:
             self._set_current_user(cod_profile)
-            message = utils.generate_message(True, 'Login realizado')
+            message = self.utilities.generate_message(True, 'Login realizado')
             return message
-        message = utils.generate_message(False, 'identificador ou senha incorretos')
+        message = self.utilities.generate_message(False, 'identificador ou senha incorretos')
         return message
 
     def save_text_model(self, text_model: str):
@@ -127,8 +122,6 @@ class UserService:
         Returns:
             None
         '''
-        user_repository = UserRepository()
-        current = CurrentUser()
-        current.text_model = text_model
-        cod_profile = current.get_current_user()['cod_profile']
-        user_repository.set_text_model(text_model, cod_profile)
+        self.current_user.text_model = text_model
+        cod_profile = self.current_user.get_current_user()['cod_profile']
+        self.user_repository.set_text_model(text_model, cod_profile)

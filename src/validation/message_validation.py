@@ -19,7 +19,7 @@ class MessageValidation(BaseValidation):
         message_content(message):
             Validates the content of a message.
     '''
-    def __init__(self):
+    def __init__(self, utilities: Utilities):
         '''
         Initializes the MessageValidation class.
 
@@ -28,6 +28,7 @@ class MessageValidation(BaseValidation):
         '''
         super().__init__()
         self.length = 1
+        self.utilities = utilities
 
     def message_content(self, message):
         '''
@@ -43,12 +44,10 @@ class MessageValidation(BaseValidation):
                 - description (str):
                     A description about of the validation result.
         '''
-        utils = Utilities()
-
         exist = self.exists(message)
         if exist:
             have_min_length = self.min_lenght(message, self.length)
-            error_message = utils.generate_message(have_min_length, 'Campo validado')
+            error_message = self.utilities.generate_message(have_min_length, 'Campo validado')
             return error_message
-        error_message = utils.generate_message(exist, 'Preencha o campo necessário')
+        error_message = self.utilities.generate_message(exist, 'Preencha o campo necessário')
         return error_message

@@ -25,6 +25,9 @@ class UserController:
         get_profile_data():
             Retrieves profile data related for the current user.
     '''
+    def __init__(self, user_service: UserService):
+        self.user_service = user_service
+
     def signup (self, username, password, conf_password):
         '''
         Creates a new user, call the user-related service method.
@@ -39,8 +42,7 @@ class UserController:
                 - message (dict): A status message describing the registration process.
                 - cod_profile (str): The user's profile code.
         '''
-        service = UserService()
-        message, cod_profile = service.create_new_user(username, password, conf_password)
+        message, cod_profile = self.user_service.create_new_user(username, password, conf_password)
         return message, cod_profile
 
     def signin (self, cod_profile, password):
@@ -54,8 +56,7 @@ class UserController:
         Returns:
             message (str): A status message indicating the result of the authentication.
         '''
-        service = UserService()
-        message = service.user_auth(cod_profile, password)
+        message = self.user_service.user_auth(cod_profile, password)
         return message
 
     def edit_model(self, model):
@@ -65,8 +66,7 @@ class UserController:
         Parameters:
             model (str): The name of the model to be used.
         '''
-        service = UserService()
-        service.save_text_model(model)
+        self.user_service.save_text_model(model)
 
     def get_profile_data(self):
         '''
@@ -75,6 +75,5 @@ class UserController:
         Returns:
             data (dict): A dictionary containing user profile information.
         '''
-        service = UserService()
-        data = service.get_profile_data()
+        data = self.user_service.get_profile_data()
         return data

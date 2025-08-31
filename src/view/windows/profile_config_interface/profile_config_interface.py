@@ -1,7 +1,7 @@
+from customtkinter import CTk
+
 from src.controller.chatbot_controller import ChatbotController
 from src.controller.user_controller import UserController
-
-import customtkinter as CTk
 
 chatbot = ChatbotController()
 IA_MODELS = chatbot.get_ia_models()
@@ -17,6 +17,7 @@ class ProfileConfigInterface(CTk.CTkToplevel):
 
         self.lbl_cod_profile = CTk.CTkLabel(self, text='Identificador:', font=('Arial', 12, 'bold'), text_color = self.front_data['text_color'])
         self.lbl_cod_profile.grid(row=1, column=0, padx=5, pady=5)
+        self.lbl_text_cod_profile = CTk.CTkLabel(self, text= self.user_data['cod_profile'], font=('Arial', 12, 'bold'), text_color = TEXT_COLOR)
         self.lbl_text_cod_profile = CTk.CTkLabel(self, text= self.USER_DATA['cod_profile'], font=('Arial', 12, 'bold'), text_color = self.front_data['text_color'])
         self.lbl_text_cod_profile.grid(row=1, column=1, padx=5, pady=5)
 
@@ -25,6 +26,7 @@ class ProfileConfigInterface(CTk.CTkToplevel):
         self.model_name = CTk.StringVar(value=self.USER_DATA['text_model'])
         self.opt_models_ia = CTk.CTkOptionMenu(self, values=IA_MODELS['message'], width = self.front_data['width_entry'], variable = self.model_name, font=('Arial', 12, 'bold'), text_color = self.front_data['text_color'], dropdown_text_color = self.front_data['text_color'], \
                                               button_color = 'light gray', button_hover_color='light gray', dropdown_fg_color='white', dropdown_hover_color='light gray', fg_color='white', command=self.get_model)
+        self.opt_models_ia.grid(row=3, column=1, padx=5, pady=5)
         self.opt_models_ia.grid(row=3, column=1, padx=5, pady=5)
 
         self.btn_confirm = CTk.CTkButton(self, text='Confirm', command=self.confirm_alterations)
@@ -35,7 +37,7 @@ class ProfileConfigInterface(CTk.CTkToplevel):
         self.model_name = CTk.StringVar(value=choice)
 
     def get_main_text_model(self):
-        text_model = chatbot.get_main_models()
+        text_model = self.chatbot_controller.get_main_models()
         if text_model['text_model']:
             return text_model['text_model']
         return 'Sem modelo definido'
