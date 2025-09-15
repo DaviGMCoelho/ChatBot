@@ -21,9 +21,7 @@ from src.service.user_service import UserService
 from src.controller.chatbot_controller import ChatbotController
 from src.controller.user_controller import UserController
 from src.Model.Entities.CurrentUser import CurrentUser
-
-from src.view.desktop.authentication_interface import AuthenticationInterface
-
+from src.view.main_window import MainWindow
 
 class Main():
     '''
@@ -47,7 +45,6 @@ class Main():
         self.user_controller = UserController(self.user_service)
         self.chatbot_controller = ChatbotController(self.chatbot_service)
 
-
     def start_program(self):
         '''
         Create the database file and opens the authentication window.
@@ -55,8 +52,7 @@ class Main():
         if not os.path.exists(r'data\database\chatbot.db'):
             database = Database()
             database.init_database()
-
-        window = MainWindow()
+        window = MainWindow(self.user_controller, self.chatbot_controller)
         window.mainloop()
 
 main = Main()

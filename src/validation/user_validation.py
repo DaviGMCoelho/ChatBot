@@ -50,17 +50,15 @@ class UserValidation(BaseValidation):
                 - status (bool): True if validation is successful, False otherwise.
                 - description (str): A message describing the validation result.
         '''
-        utils = Utilities()
-
         confirm = self.exists(username)
         if not confirm:
-            return utils.generate_message(confirm, 'Digite seu username')
+            return self.utilities.generate_message(confirm, 'Digite seu username')
 
         has_min_length = self.min_length(username, self.length)
         if not has_min_length:
-            return utils.generate_message(has_min_length, 'Username minímo de 3 caracteres')
+            return self.utilities.generate_message(has_min_length, 'Username minímo de 3 caracteres')
 
-        return utils.generate_message(has_min_length, 'Usuário cadastrado com sucesso!')
+        return self.utilities.generate_message(has_min_length, 'Usuário cadastrado com sucesso!')
 
     def password_validation(self, password: str, confirmation_password: str):
         '''
@@ -75,19 +73,17 @@ class UserValidation(BaseValidation):
                 - status (bool): True if validation is successful, False otherwise.
                 - description (str): A message describing the validation result.
         '''
-        utils = Utilities()
-
         if not self.exists(password, confirmation_password):
-            return utils.generate_message(False, 'Digite uma senha')
+            return self.utilities.generate_message(False, 'Digite uma senha')
 
         if not self.equals(password, to_compare=[confirmation_password]):
-            return utils.generate_message(False, 'Senha e confirmação de senha não são iguais!')
+            return self.utilities.generate_message(False, 'Senha e confirmação de senha não são iguais!')
 
         if not self.min_length(password, self.length_password):
-            return utils.generate_message(False,
+            return self.utilities.generate_message(False,
                 f'Sua senha precisa ter no mínimo {self.length_password} caracteres!')
 
-        return utils.generate_message(True, 'Cadastro realizado com sucesso!')
+        return self.utilities.generate_message(True, 'Cadastro realizado com sucesso!')
 
     def cod_profile_validation(self, cod_profile: str):
         '''
@@ -101,13 +97,11 @@ class UserValidation(BaseValidation):
                 - status (bool): True if validation is successful, False otherwise.
                 - description (str): A message describing the validation result.
         '''
-        utils = Utilities()
-        user_repository = UserRepository()
 
-        if user_repository.verify_cod_profile(cod_profile):
-            return utils.generate_message(False, 'Identificador já existe')
+        if self.user_repository.verify_cod_profile(cod_profile):
+            return self.utilities.generate_message(False, 'Identificador já existe')
 
-        return utils.generate_message(True, 'Sucesso')
+        return self.utilities.generate_message(True, 'Sucesso')
 
 if __name__ == '__main__':
     ...

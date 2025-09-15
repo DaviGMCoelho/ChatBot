@@ -39,18 +39,6 @@ class UserRepository (BaseRepository):
         search = cursor.fetchone()
         return search is not None
 
-    def message_history(self, cod_profile: str):
-        sql_messages = self._load_query(r'data\database\queries\chatbot\select\select_messages.sql')
-        sql_profile_id = self._load_query(r'data\database\queries\user\select\select_profile_id.sql')
-        connection, cursor = self._connection()
-        with connection:
-            cursor.execute(sql_profile_id, (cod_profile,))
-            profile_id = cursor.fetchone()
-            cursor.execute(sql_messages, profile_id)
-        messages = cursor.fetchall()
-        new_messages = [{'role': role, 'content': content} for role, content in messages]
-        return new_messages
-
     def set_text_model(self, model: str, cod_profile: str):
         sql_query = self._load_query(r'data\database\queries\user\modify\update_text_model.sql')
         data = (model, cod_profile)
