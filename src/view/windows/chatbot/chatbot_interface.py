@@ -136,11 +136,11 @@ class ChatbotMainInterface(CTk.CTkFrame):
                                                 fg_color = self.front_data['fg_color'],
                                                 border_color = self.front_data['border_color'],
                                                 width= self.front_data['geometry']['width'] / 3.28)
-        self.option_chats_frame.grid(row=0, column=0, padx=(5,0), sticky='nsew')
+        self.option_chats_frame.grid(row=0, column=0, padx=(5,0), pady=(5), sticky='nsew')
 
         self.chatbot_frame = FrameChatbot(self,
                                         self.front_data,
                                         self.chatbot_controller,
                                         fg_color = self.front_data['fg_color'],
                                         border_color = self.front_data['border_color'])
-        self.chatbot_frame.grid(row=0, column=1, padx=(0,5), sticky='nsew')
+        self.chatbot_frame.grid(row=0, column=1, padx=(0,5), pady=(5), sticky='nsew')

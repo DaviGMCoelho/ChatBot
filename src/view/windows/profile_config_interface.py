@@ -10,6 +10,7 @@ class ProfileConfigInterface(CTk.CTkToplevel):
         self.user_controller = user_controller
         self.chatbot_controller = chatbot_controller
         self.ia_models = self.chatbot_controller.get_ia_models()
+        self.configure(fg_color='white')
         self.geometry("400x300")
 
         self.user_data = self.user_controller.get_profile_data()

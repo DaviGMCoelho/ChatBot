@@ -7,9 +7,10 @@ Classes:
 Methods:
     start_program: Verifies if a database file exists and opens the authentication window.
 '''
+
 import os
 
-from data.database.database import Database
+from data.database.relational.sqlite_database import Database
 from src.repository.chat_repository import ChatRepository
 from src.repository.user_repository import UserRepository
 from src.utils.utilities import Utilities
@@ -49,7 +50,7 @@ class Main():
         '''
         Create the database file and opens the authentication window.
         '''
-        if not os.path.exists(r'data\database\chatbot.db'):
+        if not os.path.exists(r'data\database\relational\chatbot.db'):
             database = Database()
             database.init_database()
         window = MainWindow(self.user_controller, self.chatbot_controller)

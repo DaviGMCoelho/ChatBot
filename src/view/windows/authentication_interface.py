@@ -39,6 +39,7 @@ class AuthenticationInterface(CTk.CTkFrame):
         self.front_data = front_data
         self.switch_frame = switch_frame
         self.user_controller = user_controller
+        self.configure(fg_color='white')
 
         self.lbl_main_title = CTk.CTkLabel(self, text = 'Seja bem vindo!', text_color = self.front_data['text_color'], font=('Arial', 18, 'bold'))
         self.lbl_main_title.pack(padx=20, pady=(20, 0))

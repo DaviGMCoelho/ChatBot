@@ -8,7 +8,7 @@ Classes:
 
 import sqlite3
 
-class DatabaseConnection(type):
+class SingletonSQLite(type):
     '''
     Singleton metaclass to ensure only one instance of a class is created.
 
@@ -16,17 +16,17 @@ class DatabaseConnection(type):
     only one instance of a class throught the application's lifetime.
 
     Methods:
-        __call__(*args, **kwds): Returns the existing instance if it exists, otherwise 
+        __call__(*args, **kwargs): Returns the existing instance if it exists, otherwise 
                                  creates and stores a new one.
     '''
     _instances = {}
-    def __call__(cls, *args, **kwds):
+    def __call__(cls, *args, **kwargs):
         if cls not in cls._instances:
-            instance = super().__call__(*args, **kwds)
+            instance = super().__call__(*args, **kwargs)
             cls._instances[cls] = instance
         return cls._instances[cls]
 
-class Database(metaclass = DatabaseConnection):
+class Database(metaclass = SingletonSQLite):
     '''
     Manages the connection to the SQLite database using a singleton pattern.
 
@@ -37,8 +37,7 @@ class Database(metaclass = DatabaseConnection):
         __init__(db_path): Initializes database path.
         _connection(): Opens a new connection to the database and enabels foreign key constraints.
     '''
-
-    def __init__(self, db_path=r'data\database\chatbot.db', tables_path=r'data\database\db_setup\create_tables.sql'):
+    def __init__(self, db_path=r'data\database\relational\chatbot.db', tables_path=r'data\database\db_setup\create_tables.sql'):
         '''
         Initializes the database path.
 

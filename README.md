@@ -8,7 +8,8 @@ O projeto ainda em fase de desenvolvimento.
 - [Python 3.13.2](https://www.python.org/) → linguagem back-end
 - [Ollama](https://www.ollama.com) → gerenciamento e uso da IA
 - [SQLite](https://www.sqlite.org/) → banco sequencial para memória persistente
-- **Bibliotecas utilzadas:** Consulte requirements.txt
+- [ChromaDB](https://www.trychroma.com) → banco de dados vetorial
+- **Bibliotecas extras utilzadas:** Consulte requirements.txt
 ---
 
 ## 👨‍💻 Funcionalidades do projeto:
@@ -27,7 +28,7 @@ O projeto ainda em fase de desenvolvimento.
 Durante o desenvolvimento deste projeto, foram aprimorados diversos conceitos de engenharia de software:
 
 - **Orientação a Objetos (OO)**: Arquitetura totalmente baseada em OO em Python, com classes bem definidas e responsabilidades claras.
-- **MVC (Model-View-Controller-Services)**: Estrutura em camadas para separação de responsabilidades, facilitando manutenção e escalabilidade.
+- **MVCS (Model-View-Controller-Services)**: Estrutura em camadas para separação de responsabilidades, facilitando manutenção e escalabilidade.
 
 ---
 

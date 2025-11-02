@@ -13,10 +13,12 @@ class MainWindow(CTk.CTk):
         super().__init__()
         self.user_controller = user_controller
         self.chatbot_controller = chatbot_controller
+        self.configure(fg_color='white')
+
         self.title('ChatBot')
         self.width = ResponsiveDesign.monitor_width(self)
         self.height = ResponsiveDesign.monitor_height(self)
-        self.geometry(f'{self.width}x{self.height}')
+        #self.geometry(f'{self.width}x{self.height}')
         self.front_data = {
             'width_entry': 190, 
             'width_button': 100, 
@@ -27,7 +29,7 @@ class MainWindow(CTk.CTk):
             }
         self.frames = {
             "login": AuthenticationInterface(self, self.front_data, self.user_controller, self.show_frame),
-            "register": RegisterInterface(self, self.front_data, self.user_controller, self.show_frame),
+            "register": RegisterInterface(self, self.front_data, self.user_controller, self.show_frame)
         }
         for frame in self.frames.values():
             frame.grid(row=0, column=0, sticky="nsew")

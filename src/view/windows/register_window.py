@@ -6,7 +6,9 @@ from src.view.popups.InformationMessage import InformationMessage
 class FrameDataSignup(CTk.CTkFrame):
     def __init__(self, master, front_data: dict, **kwargs):
         super().__init__(master, **kwargs)
+        self.configure(fg_color='white')
         self.front_data = front_data
+
 
         self.lbl_username = CTk.CTkLabel(self, text = 'Apelido:', font=('Arial', 12, 'bold'), text_color = self.front_data['text_color'])
         self.lbl_username.grid(row=0, column=0, padx=5)

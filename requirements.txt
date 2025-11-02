@@ -1,2 +1,7 @@
 ollama
 customtkinter
+langchain
+langchain-ollama
+langchain-community
+langchain-chroma
+chromadb
